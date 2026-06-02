@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Login - Denúncia Juazeiro</title>
+  <meta name="description" content="Área administrativa do portal de denúncias anônimas de Juazeiro-BA.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="header-logo">
+        <span class="header-logo-icon">📢</span>
+        <div>
+          <span class="header-logo-text">Denúncia Juazeiro</span>
+          <span class="header-logo-sub">Portal de Denúncias Anônimas</span>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Início</a>
+        <a href="/denunciar.html">Fazer Denúncia</a>
+        <a href="/acompanhar.html">Acompanhar</a>
+        <a href="/admin-login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-icon">🛡️</div>
+        <h2>Administração</h2>
+        <p class="subtitle">Acesso restrito aos administradores do sistema</p>
+
+        <form id="form-login" onsubmit="adminLogin(event)">
+          <div class="form-group">
+            <label for="username">Usuário</label>
+            <input type="text" class="form-control" id="username" placeholder="Digite seu usuário" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Senha</label>
+            <input type="password" class="form-control" id="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+          </div>
+
+          <div class="alert alert-error" id="login-error" style="display:none;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;font-size:1.1rem;">
+            🔐 ENTRAR
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1.5rem;">
+          <a href="/" style="color:var(--texto-claro);font-size:0.85rem;">← Voltar ao início</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>📢 Denúncia Juazeiro</h4>
+        <p>Portal oficial de denúncias anônimas da cidade de Juazeiro-BA.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <p><a href="/">Início</a></p>
+        <p><a href="/denunciar.html">Fazer Denúncia</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Denúncia Juazeiro - Portal de Denúncias Anônimas
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

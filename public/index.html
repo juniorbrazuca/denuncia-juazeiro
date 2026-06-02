@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denúncia Juazeiro - Portal de Denúncias Anônimas</title>
+  <meta name="description" content="Portal oficial de denúncias anônimas da cidade de Juazeiro-BA. Denuncie com segurança e anonimato.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ─── Header ──────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="header-logo">
+        <span class="header-logo-icon">📢</span>
+        <div>
+          <span class="header-logo-text">Denúncia Juazeiro</span>
+          <span class="header-logo-sub">Portal de Denúncias Anônimas</span>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Início</a>
+        <a href="/denunciar.html">Fazer Denúncia</a>
+        <a href="/acompanhar.html">Acompanhar</a>
+        <a href="/admin-login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ─── Conteúdo Principal ──────────────────────────────────── -->
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-icon">🛡️</div>
+      <h1>Denuncie anonimamente</h1>
+      <p>Sua identidade é protegida. Sua denúncia faz a diferença em Juazeiro-BA.</p>
+      <a href="/denunciar.html" class="btn btn-primary btn-large">📢 FAZER DENÚNCIA AGORA</a>
+    </section>
+
+    <!-- Contador -->
+    <section class="contador-section">
+      <span class="contador-numero" id="contador-denuncias">0</span>
+      <span class="contador-label">denúncias recebidas pela população de Juazeiro</span>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="section-title">
+      <h2>Como funciona?</h2>
+      <p>Simples, rápido e 100% anônimo. Veja como fazer sua denúncia.</p>
+    </section>
+
+    <section class="info-cards">
+      <div class="info-card">
+        <div class="info-card-icon">📝</div>
+        <h3>1. Faça sua denúncia</h3>
+        <p>Preencha o formulário com os detalhes do ocorrido. Não pedimos nenhum dado pessoal.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🔐</div>
+        <h3>2. Receba um código</h3>
+        <p>Um código único de 8 dígitos será gerado para você acompanhar sua denúncia anonimamente.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📋</div>
+        <h3>3. Acompanhe o status</h3>
+        <p>Use seu código para ver o andamento: Recebida, Em análise, Encaminhada ou Concluída.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🤝</div>
+        <h3>4. Resultado</h3>
+        <p>Acompanhe a resposta do administrador e veja sua denúncia sendo tratada com seriedade.</p>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="section-title">
+      <h2>Categorias de Denúncia</h2>
+      <p>Selecione a categoria que melhor descreve sua situação ao fazer a denúncia.</p>
+    </section>
+
+    <section class="categorias">
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">💰</div>
+        <h3>Corrupção e desvio de verbas públicas</h3>
+        <p>Desvios, superfaturamento, propina e irregularidades com dinheiro público.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🔫</div>
+        <h3>Violência e crimes</h3>
+        <p>Assaltos, agressões, homicídios e outros crimes na região.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">❄️</div>
+        <h3>Tráfico de drogas</h3>
+        <p>Pontos de venda, transporte e armazenamento de drogas ilícitas.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🏗️</div>
+        <h3>Problemas de infraestrutura</h3>
+        <p>Buracos, falta de iluminação, esgoto a céu aberto e problemas urbanos.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🏛️</div>
+        <h3>Irregularidades em obras públicas</h3>
+        <p>Obras paradas, mal executadas ou com suspeita de desvio de recursos.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🌳</div>
+        <h3>Desmatamento e crimes ambientais</h3>
+        <p>Desmatamento ilegal, queimadas, poluição e danos ao meio ambiente.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🏥</div>
+        <h3>Saúde - Negligência</h3>
+        <p>Negligência em hospitais, postos de saúde e falta de atendimento.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">📚</div>
+        <h3>Educação - Irregularidades</h3>
+        <p>Problemas em escolas, falta de professores, má gestão educacional.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">🚌</div>
+        <h3>Transporte público</h3>
+        <p>Ônibus lotados, más condições, atrasos e problemas no transporte.</p>
+      </div>
+      <div class="categoria-card" onclick="window.location.href='/denunciar.html'">
+        <div class="categoria-icon">📌</div>
+        <h3>Outros</h3>
+        <p>Outros tipos de denúncia não listados nas categorias acima.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Footer ──────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>📢 Denúncia Juazeiro</h4>
+        <p>Portal oficial de denúncias anônimas da cidade de Juazeiro-BA. Sua identidade é protegida.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <p><a href="/denunciar.html">Fazer Denúncia</a></p>
+        <p><a href="/acompanhar.html">Acompanhar Denúncia</a></p>
+        <p><a href="/admin-login.html">Área Administrativa</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Juazeiro - BA</h4>
+        <p>Margem direita do Rio São Francisco</p>
+        <p>Região do Vale do São Francisco</p>
+        <p>Bahia, Brasil</p>
+      </div>
+      <div class="footer-section">
+        <h4>Segurança</h4>
+        <p>🔒 100% anônimo</p>
+        <p>🛡️ Sem coleta de dados pessoais</p>
+        <p>🔐 Código de acompanhamento seguro</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Denúncia Juazeiro - Portal de Denúncias Anônimas. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

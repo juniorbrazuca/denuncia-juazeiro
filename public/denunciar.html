@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fazer Denúncia - Denúncia Juazeiro</title>
+  <meta name="description" content="Faça sua denúncia anônima para a cidade de Juazeiro-BA. Sua identidade está protegida.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="header-logo">
+        <span class="header-logo-icon">📢</span>
+        <div>
+          <span class="header-logo-text">Denúncia Juazeiro</span>
+          <span class="header-logo-sub">Portal de Denúncias Anônimas</span>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Início</a>
+        <a href="/denunciar.html">Fazer Denúncia</a>
+        <a href="/acompanhar.html">Acompanhar</a>
+        <a href="/admin-login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-container">
+      <h2>📢 Fazer Denúncia Anônima</h2>
+      <p class="subtitle">Preencha os campos abaixo com as informações do ocorrido. Nenhum dado pessoal é solicitado.</p>
+
+      <!-- Aviso de anonimato -->
+      <div class="aviso-anonimato">
+        <span class="aviso-anonimato-icon">🛡️</span>
+        <strong>Esta denúncia é 100% anônima.</strong>
+        Nenhum dado pessoal é coletado. Seu IP não é armazenado. Sua identidade está protegida.
+      </div>
+
+      <!-- Resultado (exibe após envio bem-sucedido) -->
+      <div id="resultado-denuncia"></div>
+
+      <!-- Formulário -->
+      <form id="form-denuncia" onsubmit="enviarDenuncia(event)">
+        <div class="form-group">
+          <label for="categoria">Categoria da Denúncia <span class="required">*</span></label>
+          <select class="form-control" id="categoria" required>
+            <option value="">Selecione uma categoria...</option>
+            <option value="Corrupção e desvio de verbas públicas">💰 Corrupção e desvio de verbas públicas</option>
+            <option value="Violência e crimes">🔫 Violência e crimes</option>
+            <option value="Tráfico de drogas">❄️ Tráfico de drogas</option>
+            <option value="Problemas de infraestrutura">🏗️ Problemas de infraestrutura (buracos, iluminação, esgoto)</option>
+            <option value="Irregularidades em obras públicas">🏛️ Irregularidades em obras públicas</option>
+            <option value="Desmatamento e crimes ambientais">🌳 Desmatamento e crimes ambientais</option>
+            <option value="Saúde (negligência em hospitais e postos)">🏥 Saúde (negligência em hospitais e postos)</option>
+            <option value="Educação (irregularidades em escolas)">📚 Educação (irregularidades em escolas)</option>
+            <option value="Transporte público">🚌 Transporte público</option>
+            <option value="Outros">📌 Outros</option>
+          </select>
+          <div class="form-error" id="erro-categoria"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="bairro">Bairro / Localização em Juazeiro-BA <span class="required">*</span></label>
+          <input type="text" class="form-control" id="bairro" placeholder="Ex: Centro, Jardim São Paulo, Angari..." required>
+          <div class="form-hint">Informe o bairro ou localização aproximada do ocorrido.</div>
+          <div class="form-error" id="erro-bairro"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="descricao">Descrição Detalhada da Denúncia <span class="required">*</span></label>
+          <textarea class="form-control" id="descricao" rows="8" placeholder="Descreva o ocorrido com o máximo de detalhes possível. Inclua datas, pessoas envolvidas (se souber), locais específicos e qualquer informação relevante..." required></textarea>
+          <div class="form-hint">Mínimo de 20 caracteres. Seja o mais detalhado possível.</div>
+          <div class="form-error" id="erro-descricao"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="data_ocorrido">Data e Hora do Ocorrido <span class="required">*</span></label>
+          <input type="datetime-local" class="form-control" id="data_ocorrido" required>
+          <div class="form-error" id="erro-data_ocorrido"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="arquivo">Upload de Foto ou Vídeo (opcional)</label>
+          <input type="file" class="form-control" id="arquivo" accept="image/*,video/mp4,video/webm">
+          <div class="form-hint">Formatos aceitos: JPEG, PNG, GIF, WebP, MP4, WebM. Máximo 10MB.</div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <button type="submit" class="btn btn-primary btn-large" style="width:100%;">
+            📢 ENVIAR DENÚNCIA
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>📢 Denúncia Juazeiro</h4>
+        <p>Portal oficial de denúncias anônimas da cidade de Juazeiro-BA.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <p><a href="/">Início</a></p>
+        <p><a href="/acompanhar.html">Acompanhar Denúncia</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Segurança</h4>
+        <p>🔒 100% anônimo | 🛡️ Sem coleta de dados</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Denúncia Juazeiro - Portal de Denúncias Anônimas
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

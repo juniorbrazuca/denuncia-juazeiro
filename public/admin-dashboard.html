@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Dashboard - Denúncia Juazeiro</title>
+  <meta name="description" content="Painel administrativo do portal de denúncias anônimas de Juazeiro-BA.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="header-logo">
+        <span class="header-logo-icon">📢</span>
+        <div>
+          <span class="header-logo-text">Denúncia Juazeiro</span>
+          <span class="header-logo-sub">Painel Administrativo</span>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Início</a>
+        <a href="/denunciar.html">Fazer Denúncia</a>
+        <a href="/acompanhar.html">Acompanhar</a>
+        <a href="#" onclick="event.preventDefault();document.getElementById('tab-denuncias').click();">Denúncias</a>
+        <a href="#" onclick="event.preventDefault();logout();" style="color:#ffcdd2;">🚪 Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="dashboard-content">
+    <!-- Abas de navegação -->
+    <div class="dashboard-header">
+      <h2>📊 Painel Administrativo</h2>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="btn btn-secondary btn-sm" onclick="exportarCSV()">📥 Exportar CSV</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="tab-dashboard" onclick="mostrarAba('dashboard')">📊 Dashboard</button>
+      <button class="btn btn-secondary btn-sm" id="tab-denuncias" onclick="mostrarAba('denuncias')">📋 Denúncias</button>
+    </div>
+
+    <!-- Aba: Dashboard -->
+    <div id="aba-dashboard">
+      <!-- Cards de resumo -->
+      <div class="dashboard-cards">
+        <div class="dashboard-card">
+          <div class="card-number" id="total-denuncias">0</div>
+          <div class="card-label">Total de Denúncias</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-number" id="status-recebidas" style="color:var(--info);">0</div>
+          <div class="card-label">📥 Recebidas</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-number" id="status-analise" style="color:var(--laranja);">0</div>
+          <div class="card-label">🔍 Em Análise</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-number" id="status-concluidas" style="color:var(--sucesso);">0</div>
+          <div class="card-label">✅ Concluídas</div>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="dashboard-grid">
+        <div class="dashboard-section">
+          <h3>📊 Denúncias por Categoria</h3>
+          <div class="bar-chart" id="grafico-categorias">
+            <div class="loading"><div class="loading-spinner"></div></div>
+          </div>
+        </div>
+        <div class="dashboard-section">
+          <h3>📍 Denúncias por Bairro</h3>
+          <div class="bar-chart" id="grafico-bairros">
+            <div class="loading"><div class="loading-spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Denúncias recentes -->
+      <div class="dashboard-section">
+        <h3>🕐 Denúncias Recentes</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Categoria</th>
+                <th>Bairro</th>
+                <th>Status</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="recentes-tbody">
+              <tr><td colspan="5" style="text-align:center;">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aba: Listagem de Denúncias -->
+    <div id="aba-denuncias" style="display:none;">
+      <div class="dashboard-section">
+        <h3>📋 Todas as Denúncias</h3>
+
+        <!-- Filtros -->
+        <div class="filtros-admin">
+          <div class="form-group">
+            <label for="filtro-status">Filtrar por Status</label>
+            <select class="form-control" id="filtro-status" onchange="aplicarFiltros()">
+              <option value="">Todos os status</option>
+              <option value="Recebida">📥 Recebida</option>
+              <option value="Em análise">🔍 Em análise</option>
+              <option value="Encaminhada">📋 Encaminhada</option>
+              <option value="Concluída">✅ Concluída</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filtro-categoria">Filtrar por Categoria</label>
+            <select class="form-control" id="filtro-categoria" onchange="aplicarFiltros()">
+              <option value="">Todas as categorias</option>
+              <option value="Corrupção e desvio de verbas públicas">💰 Corrupção</option>
+              <option value="Violência e crimes">🔫 Violência</option>
+              <option value="Tráfico de drogas">❄️ Tráfico</option>
+              <option value="Problemas de infraestrutura">🏗️ Infraestrutura</option>
+              <option value="Irregularidades em obras públicas">🏛️ Obras públicas</option>
+              <option value="Desmatamento e crimes ambientais">🌳 Ambiental</option>
+              <option value="Saúde (negligência em hospitais e postos)">🏥 Saúde</option>
+              <option value="Educação (irregularidades em escolas)">📚 Educação</option>
+              <option value="Transporte público">🚌 Transporte</option>
+              <option value="Outros">📌 Outros</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="aplicarFiltros()" style="margin-bottom:2px;">🔄 Aplicar</button>
+        </div>
+
+        <!-- Tabela -->
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Categoria</th>
+                <th>Bairro</th>
+                <th>Descrição</th>
+                <th>Status</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="denuncias-tbody">
+              <tr><td colspan="7" style="text-align:center;">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="paginacao"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── Modal de Visualização ───────────────────────────────── -->
+  <div class="modal-overlay" id="modal-denuncia">
+    <div class="modal-content">
+      <button class="modal-close" onclick="fecharModal()">&times;</button>
+      <div id="modal-denuncia-content">
+        <div class="loading"><div class="loading-spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>📢 Denúncia Juazeiro</h4>
+        <p>Painel Administrativo - Portal de Denúncias Anônimas</p>
+      </div>
+      <div class="footer-section">
+        <h4>Ações</h4>
+        <p><a href="#" onclick="logout()">🔒 Sair</a></p>
+        <p><a href="/">🏠 Voltar ao site</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Denúncia Juazeiro - Portal de Denúncias Anônimas
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // ─── Navegação por abas ──────────────────────────────────────
+    function mostrarAba(aba) {
+      document.getElementById('aba-dashboard').style.display = aba === 'dashboard' ? 'block' : 'none';
+      document.getElementById('aba-denuncias').style.display = aba === 'denuncias' ? 'block' : 'none';
+
+      const btnDash = document.getElementById('tab-dashboard');
+      const btnDen = document.getElementById('tab-denuncias');
+
+      if (aba === 'dashboard') {
+        btnDash.className = 'btn btn-primary btn-sm';
+        btnDen.className = 'btn btn-secondary btn-sm';
+      } else {
+        btnDash.className = 'btn btn-secondary btn-sm';
+        btnDen.className = 'btn btn-primary btn-sm';
+        if (!document.getElementById('denuncias-tbody').children.length ||
+            document.getElementById('denuncias-tbody').children[0].textContent === 'Carregando...') {
+          carregarDenuncias();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

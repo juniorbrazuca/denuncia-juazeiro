@@ -1,0 +1,25 @@
+{
+  "name": "denuncia-juazeiro",
+  "version": "1.0.0",
+  "description": "Portal de Denúncias Anônimas - Juazeiro/BA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "init-db": "node database.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["denuncia", "juazeiro", "anonimo", "portal"],
+  "license": "MIT"
+}

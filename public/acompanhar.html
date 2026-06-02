@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acompanhar Denúncia - Denúncia Juazeiro</title>
+  <meta name="description" content="Acompanhe o status da sua denúncia anônima em Juazeiro-BA usando seu código de acompanhamento.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="header-logo">
+        <span class="header-logo-icon">📢</span>
+        <div>
+          <span class="header-logo-text">Denúncia Juazeiro</span>
+          <span class="header-logo-sub">Portal de Denúncias Anônimas</span>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a href="/">Início</a>
+        <a href="/denunciar.html">Fazer Denúncia</a>
+        <a href="/acompanhar.html">Acompanhar</a>
+        <a href="/admin-login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-container" style="max-width: 600px;">
+      <h2>🔍 Acompanhar Denúncia</h2>
+      <p class="subtitle">Insira o código de 8 dígitos que você recebeu ao fazer sua denúncia.</p>
+
+      <form id="form-acompanhar" onsubmit="acompanharDenuncia(event)">
+        <div class="form-group">
+          <label for="codigo-acompanhamento">Código de Acompanhamento</label>
+          <input type="text" class="form-control" id="codigo-acompanhamento"
+                 placeholder="Ex: AB123CD4" maxlength="8"
+                 style="text-transform:uppercase;font-family:var(--fonte-mono);font-size:1.3rem;text-align:center;letter-spacing:4px;"
+                 required>
+          <div class="form-hint">O código foi informado após o registro da sua denúncia. São 8 caracteres entre letras e números.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;font-size:1.1rem;">
+          🔍 ACOMPANHAR
+        </button>
+      </form>
+
+      <div id="resultado-acompanhamento" style="margin-top: 2rem;"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>📢 Denúncia Juazeiro</h4>
+        <p>Portal oficial de denúncias anônimas da cidade de Juazeiro-BA.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <p><a href="/">Início</a></p>
+        <p><a href="/denunciar.html">Fazer Denúncia</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Denúncia Juazeiro - Portal de Denúncias Anônimas
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
